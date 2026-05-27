@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Новая заявка</title>
+</head>
+<body class="page-center">
+    <div class="form-card">
+        <h3 class="bold mb-4 text-center">Новая заявка</h3>
+
+        <form onsubmit="saveOrder(); return false;">
+            <div class="form-group">
+                <label>Курс</label>
+                <select id="course">
+                    <option>Основы алгоритмизации и программирования</option>
+                    <option>Основы веб-дизайна</option>
+                    <option>Основы проектирования баз данных</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Дата начала обучения</label>
+                <input type="date" id="date" required>
+            </div>
+            <div class="form-group">
+                <label>Способ оплаты</label>
+                <select id="payment">
+                    <option>Наличными</option>
+                    <option>Переводом по номеру телефона</option>
+                </select>
+            </div>
+
+            <div class="flex-gap">
+                <button type="submit" class="btn btn-primary w-100">Отправить</button>
+                <button type="button" class="btn btn-secondary w-100" onclick="location.href='orders.html'">Назад</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="storage.js"></script>
+    <script>
+        function saveOrder() {
+            var orders = Storage.getAll('orders');
+            orders.push({
+                id: Date.now(),
+                user: Storage.getCurrentUser() || 'гость',
+                course: document.getElementById('course').value,
+                date: document.getElementById('date').value,
+                payment: document.getElementById('payment').value,
+                status: 'Новая',
+                review: ''
+            });
+            Storage.save('orders', orders);
+            location.href = 'orders.html';
+        }
+    </script>
+</body>
+</html>

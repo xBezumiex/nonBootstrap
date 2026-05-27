@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Админ-панель</title>
+</head>
+<body>
+    <nav class="navbar">
+        <span class="navbar-brand">Корочки.есть — Админ</span>
+        <button class="btn btn-outline-light btn-sm" onclick="location.href='login.html'">Выйти</button>
+    </nav>
+
+    <div class="container">
+        <h3 class="bold mb-4">Все заявки</h3>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Пользователь</th>
+                        <th>Курс</th>
+                        <th>Дата</th>
+                        <th>Оплата</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-body"></tbody>
+            </table>
+            <p id="empty-msg" class="text-center text-muted hidden" style="padding:1rem">Заявок пока нет.</p>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script>
+        var orders = Storage.getAll('orders');
+        var tbody = document.getElementById('orders-body');
+        var emptyMsg = document.getElementById('empty-msg');
+
+        if (orders.length === 0) {
+            emptyMsg.classList.remove('hidden');
+        } else {
+            var statuses = ['Новая', 'Идет обучение', 'Обучение завершено'];
+
+            for (var i = 0; i < orders.length; i++) {
+                var o = orders[i];
+                var options = '';
+                for (var j = 0; j < statuses.length; j++) {
+                    var sel = statuses[j] === o.status ? ' selected' : '';
+                    options += '<option' + sel + '>' + statuses[j] + '</option>';
+                }
+
+                var row = document.createElement('tr');
+                row.innerHTML =
+                    '<td>' + (i + 1) + '</td>' +
+                    '<td>' + o.user + '</td>' +
+                    '<td>' + o.course + '</td>' +
+                    '<td>' + o.date + '</td>' +
+                    '<td>' + o.payment + '</td>' +
+                    '<td><select class="select-sm" onchange="updateStatus(' + i + ', this.value)">' + options + '</select></td>';
+                tbody.appendChild(row);
+            }
+        }
+
+        function updateStatus(index, value) {
+            var orders = Storage.getAll('orders');
+            orders[index].status = value;
+            Storage.save('orders', orders);
+        }
+    </script>
+</body>
+</html>

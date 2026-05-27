@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Главная — Корочки.есть</title>
+</head>
+<body>
+    <nav class="navbar">
+        <span class="navbar-brand" style="font-size:1.3rem">Корочки.есть</span>
+        <div class="navbar-actions">
+            <a href="login.html" class="btn btn-outline-light btn-sm">Войти</a>
+            <a href="register.html" class="btn btn-outline-light btn-sm">Регистрация</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Слайдер -->
+        <div class="carousel">
+            <div class="carousel-track" id="track">
+                <img src="slide1.svg" alt="Слайд 1">
+                <img src="slide2.svg" alt="Слайд 2">
+                <img src="slide3.svg" alt="Слайд 3">
+                <img src="slide4.svg" alt="Слайд 4">
+            </div>
+            <button class="carousel-btn prev" onclick="slide(-1)">&#8249;</button>
+            <button class="carousel-btn next" onclick="slide(1)">&#8250;</button>
+        </div>
+
+        <!-- Описание -->
+        <div class="card p-4 text-center">
+            <h2 class="bold mb-2">Добро пожаловать на портал «Корочки.есть»</h2>
+            <p class="text-muted mb-4">Запишитесь на онлайн-курсы дополнительного профессионального образования</p>
+            <div class="flex-center">
+                <a href="login.html" class="btn btn-primary" style="padding: 0.5rem 2rem">Войти</a>
+                <a href="register.html" class="btn btn-outline-primary" style="padding: 0.5rem 2rem">Регистрация</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        var current = 0;
+        var total = 4;
+        var track = document.getElementById('track');
+        var timer = setInterval(function() { slide(1); }, 3000);
+
+        function slide(dir) {
+            current = (current + dir + total) % total;
+            track.style.transform = 'translateX(-' + (current * 100) + '%)';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Вход</title>
+</head>
+<body class="page-center">
+    <div class="form-card">
+        <h3 class="bold mb-4 text-center">Вход</h3>
+
+        <div id="error" class="alert alert-danger hidden"></div>
+
+        <form onsubmit="check(); return false;">
+            <div class="form-group">
+                <label>Логин</label>
+                <input type="text" id="login" placeholder="Введите логин" required>
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="pass" placeholder="Введите пароль" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mb-3">Войти</button>
+        </form>
+
+        <div class="text-center">
+            <a href="register.html">Еще не зарегистрированы? Регистрация</a><br>
+            <a href="index.html" class="text-muted small mt-2" style="display:block">Перейти на главную</a>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script>
+        function check() {
+            var login = document.getElementById('login').value;
+            var pass = document.getElementById('pass').value;
+            var err = document.getElementById('error');
+
+            if (login === 'Admin' && pass === 'KorokNET') {
+                Storage.setCurrentUser('Admin');
+                location.href = 'admin.html';
+                return;
+            }
+
+            var users = Storage.getAll('users');
+            var found = false;
+            for (var i = 0; i < users.length; i++) {
+                if (users[i].login === login && users[i].pass === pass) {
+                    found = true;
+                    break;
+                }
+            }
+
+            if (found) {
+                Storage.setCurrentUser(login);
+                location.href = 'orders.html';
+            } else {
+                err.textContent = 'Неверный логин или пароль';
+                err.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

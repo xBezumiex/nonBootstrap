@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Мои заявки</title>
+</head>
+<body>
+    <nav class="navbar">
+        <span class="navbar-brand">Корочки.есть</span>
+        <button class="btn btn-outline-light btn-sm" onclick="location.href='login.html'">Выйти</button>
+    </nav>
+
+    <div class="container">
+        <div class="flex-between mb-4">
+            <h3 class="bold">Мои заявки</h3>
+            <a href="create.html" class="btn btn-primary">+ Создать заявку</a>
+        </div>
+
+        <div id="orders-list"></div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script>
+        var currentUser = Storage.getCurrentUser() || 'гость';
+        var orders = Storage.getAll('orders');
+        var list = document.getElementById('orders-list');
+        var myOrders = [];
+
+        for (var i = 0; i < orders.length; i++) {
+            if (orders[i].user === currentUser) {
+                myOrders.push({ order: orders[i], index: i });
+            }
+        }
+
+        if (myOrders.length === 0) {
+            list.innerHTML = '<div class="alert alert-info">У вас пока нет заявок.</div>';
+        } else {
+            for (var k = 0; k < myOrders.length; k++) {
+                var o = myOrders[k].order;
+                var idx = myOrders[k].index;
+
+                var badgeClass = o.status === 'Новая' ? 'badge-primary'
+                    : o.status === 'Идет обучение' ? 'badge-warning'
+                    : 'badge-success';
+
+                var reviewBlock = '';
+                if (o.status === 'Обучение завершено') {
+                    if (o.review) {
+                        reviewBlock = '<p class="text-success mt-2 mb-1"><b>Ваш отзыв:</b> ' + o.review + '</p>';
+                    } else {
+                        reviewBlock =
+                            '<textarea id="rev' + idx + '" class="mt-2" rows="2" placeholder="Напишите отзыв..."></textarea>' +
+                            '<button class="btn btn-success btn-sm mt-2" onclick="saveReview(' + idx + ')">Оставить отзыв</button>';
+                    }
+                }
+
+                list.innerHTML +=
+                    '<div class="card mb-3">' +
+                    '<div class="card-body">' +
+                    '<div class="flex-between mb-1">' +
+                    '<span class="bold">Заявка #' + (k + 1) + '</span>' +
+                    '<span class="badge ' + badgeClass + '">' + o.status + '</span>' +
+                    '</div>' +
+                    '<p class="text-muted small mb-1">Курс: ' + o.course + '</p>' +
+                    '<p class="text-muted small mb-1">Дата: ' + o.date + '</p>' +
+                    '<p class="text-muted small mb-1">Оплата: ' + o.payment + '</p>' +
+                    reviewBlock +
+                    '</div></div>';
+            }
+        }
+
+        function saveReview(index) {
+            var text = document.getElementById('rev' + index).value;
+            if (!text) return;
+            var orders = Storage.getAll('orders');
+            orders[index].review = text;
+            Storage.save('orders', orders);
+            location.reload();
+        }
+    </script>
+</body>
+</html>
